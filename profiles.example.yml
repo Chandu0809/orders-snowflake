@@ -1,0 +1,13 @@
+# Copy to ~/.dbt/profiles.yml. Never commit your key.
+orders_snowflake:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_KEY_PATH') }}"
+      role: ACCOUNTADMIN   # demo trial account only
+      warehouse: demo_wh
+      database: demo
+      schema: analytics
